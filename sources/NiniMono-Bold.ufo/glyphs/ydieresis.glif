@@ -7,52 +7,7 @@
   <anchor x="303" y="0" name="cedilla"/>
   <anchor x="307" y="0" name="ogonek"/>
   <outline>
-    <contour>
-      <point x="548" y="544" type="line"/>
-      <point x="422" y="544" type="line"/>
-      <point x="299" y="176" type="line"/>
-      <point x="155" y="544" type="line"/>
-      <point x="26" y="544" type="line"/>
-      <point x="239" y="0" type="line"/>
-      <point x="241" y="0" type="line"/>
-      <point x="229" y="-34" type="line"/>
-      <point x="222" y="-55"/>
-      <point x="205" y="-76"/>
-      <point x="182" y="-76" type="curve"/>
-      <point x="147" y="-76" type="line"/>
-      <point x="147" y="-192" type="line"/>
-      <point x="182" y="-192" type="line"/>
-      <point x="256" y="-192"/>
-      <point x="320" y="-140"/>
-      <point x="343" y="-70" type="curve"/>
-    </contour>
-    <contour>
-      <point x="258" y="698" type="curve" smooth="yes"/>
-      <point x="258" y="738"/>
-      <point x="225" y="770"/>
-      <point x="186" y="770" type="curve" smooth="yes"/>
-      <point x="147" y="770"/>
-      <point x="114" y="738"/>
-      <point x="114" y="698" type="curve" smooth="yes"/>
-      <point x="114" y="659"/>
-      <point x="147" y="626"/>
-      <point x="186" y="626" type="curve" smooth="yes"/>
-      <point x="225" y="626"/>
-      <point x="258" y="659"/>
-    </contour>
-    <contour>
-      <point x="388" y="770" type="curve" smooth="yes"/>
-      <point x="348" y="770"/>
-      <point x="316" y="738"/>
-      <point x="316" y="698" type="curve" smooth="yes"/>
-      <point x="316" y="659"/>
-      <point x="348" y="626"/>
-      <point x="388" y="626" type="curve" smooth="yes"/>
-      <point x="427" y="626"/>
-      <point x="460" y="659"/>
-      <point x="460" y="698" type="curve" smooth="yes"/>
-      <point x="460" y="738"/>
-      <point x="427" y="770"/>
-    </contour>
+    <component base="y"/>
+    <component base="dieresiscomb" xOffset="567" yOffset="32"/>
   </outline>
 </glyph>

@@ -63,7 +63,9 @@ pip install -r requirements.txt
 cd sources && gftools builder config.yaml
 ```
 
-This writes `fonts/ttf/` and `fonts/webfonts/`. Check them as Google Fonts does, with
+This writes `fonts/ttf/` and `fonts/webfonts/`, the fonts as released: the recipe in `config.yaml` runs fontmake, then
+`scripts/align.py` (outlines onto their lines), ttfautohint, gftools fix, `scripts/hint_terminal.py` (box drawing and blocks hinted to the cell), and `scripts/stat.py` (the STAT
+table), then the WOFF2. Check them as Google Fonts does, with
 [fontspector](https://github.com/fonttools/fontspector):
 
 ```bash
@@ -72,7 +74,8 @@ fontspector --profile googlefonts -x googlefonts/repo/dirname_matches_nameid_1 f
 
 ## About the sources
 
-The sources are UFO 3 files, one per style (five weights, roman and italic), and open in any font editor.
+The sources are UFO 3 files, one per style (five weights, roman and italic), and open in any font editor. Accented
+letters are components: the letter and its marks, placed as the mark feature places them.
 
 ## License
 
@@ -87,6 +90,7 @@ FAQ at https://openfontlicense.org.
 ├── OFL.txt, AUTHORS.txt, CONTRIBUTORS.txt, README.md, requirements.txt
 ├── documentation/          specimen images; readme/ holds this page's; article/ is the Google Fonts "About" page
 ├── sources/                NiniMono-*.ufo and config.yaml (gftools builder)
+├── scripts/                the build steps the recipe calls
 └── fonts/ttf, fonts/webfonts
 ```
 

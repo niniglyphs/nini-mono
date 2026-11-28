@@ -1,4 +1,4 @@
-# gftools builder recipe: `gftools builder sources/config.yaml` builds fonts/ttf and fonts/webfonts from these UFOs.
+# gftools builder recipe: `gftools builder sources/config.yaml` builds fonts/ttf and fonts/webfonts from these UFOs, as released.
 sources:
   - NiniMono-Thin.ufo
   - NiniMono-Light.ufo
@@ -11,7 +11,254 @@ sources:
   - NiniMono-SemiBoldItalic.ufo
   - NiniMono-BoldItalic.ufo
 familyName: Nini Mono
-buildVariable: false
-buildOTF: false
-autohintTTF: false
-buildWebfont: false
+recipe:
+  ../fonts/ttf/NiniMono-Thin.ttf:
+    - source: NiniMono-Thin.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-Thin.woff2:
+    - source: ../fonts/ttf/NiniMono-Thin.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-Light.ttf:
+    - source: NiniMono-Light.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-Light.woff2:
+    - source: ../fonts/ttf/NiniMono-Light.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-Regular.ttf:
+    - source: NiniMono-Regular.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-Regular.woff2:
+    - source: ../fonts/ttf/NiniMono-Regular.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-SemiBold.ttf:
+    - source: NiniMono-SemiBold.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-SemiBold.woff2:
+    - source: ../fonts/ttf/NiniMono-SemiBold.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-Bold.ttf:
+    - source: NiniMono-Bold.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-Bold.woff2:
+    - source: ../fonts/ttf/NiniMono-Bold.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-ThinItalic.ttf:
+    - source: NiniMono-ThinItalic.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-ThinItalic.woff2:
+    - source: ../fonts/ttf/NiniMono-ThinItalic.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-LightItalic.ttf:
+    - source: NiniMono-LightItalic.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-LightItalic.woff2:
+    - source: ../fonts/ttf/NiniMono-LightItalic.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-Italic.ttf:
+    - source: NiniMono-Italic.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-Italic.woff2:
+    - source: ../fonts/ttf/NiniMono-Italic.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-SemiBoldItalic.ttf:
+    - source: NiniMono-SemiBoldItalic.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-SemiBoldItalic.woff2:
+    - source: ../fonts/ttf/NiniMono-SemiBoldItalic.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+  ../fonts/ttf/NiniMono-BoldItalic.ttf:
+    - source: NiniMono-BoldItalic.ufo
+    - operation: buildTTF
+      args: --filter ...  --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/align.py $in $out
+    - operation: autohint
+      args: --fail-ok
+    - operation: fix
+      args: ''
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
+    - operation: exec
+      exe: python
+      args: ../scripts/stat.py $in $out
+  ../fonts/webfonts/NiniMono-BoldItalic.woff2:
+    - source: ../fonts/ttf/NiniMono-BoldItalic.ttf
+    - operation: compress
+    - operation: exec
+      exe: python
+      args: ../scripts/hint_terminal.py $in $out
